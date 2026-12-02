@@ -74,7 +74,7 @@
 .hero-home--console .hero-home__body { grid-column: 7 / -1; grid-row: 1 / span 2; }
 
 /* The accent word fades in gently once its line has risen */
-.js .hero-home__title .rv-mask.is-in .accent { animation: accentIn 1s var(--ease) 0.55s both; }
+.js .hero-home__title .accent { animation: accentIn 0.8s var(--ease) 0.25s both; }   /* CSS only: the headline never waits for the page script */
 @keyframes accentIn { from { opacity: 0; } }
 
 /* ---- Trust line: two by two under the tagline ---- */
