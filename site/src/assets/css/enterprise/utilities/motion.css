@@ -43,3 +43,15 @@
   .js .rv, .js .rv-line { opacity: 1; transform: none; }
   .js .rv-mask > * { transform: none; }
 }
+
+/* Above-the-fold copy on the home hero fades in by CSS alone, so it never waits for the
+   page script to add .is-in (that wait was the whole of the LCP "element render delay"). */
+.js .hero-home .rv {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: hero-in .6s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 70ms);
+}
+@keyframes hero-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .js .hero-home .rv { animation: none; } }

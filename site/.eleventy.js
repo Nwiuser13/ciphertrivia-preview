@@ -28,6 +28,23 @@ module.exports = function (eleventyConfig) {
     return autolink(content, url);
   });
 
+  // One stylesheet instead of ~38 chained @imports (each import waits for the one before it,
+  // which blocked the first paint). Source files stay as they are; the built main.css is
+  // main.css with every @import inlined in order, comments and spare whitespace removed.
+  eleventyConfig.on("eleventy.after", async () => {
+    const dir = path.join(__dirname, "src", "assets", "css", "enterprise");
+    const inline = (file) =>
+      fs.readFileSync(file, "utf8").replace(/@import\s+url\(["']([^"']+)["']\);?/g, (_, rel) =>
+        inline(path.join(path.dirname(file), rel))
+      );
+    const css = inline(path.join(dir, "main.css"))
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*([{};])\s*/g, "$1")
+      .trim();
+    fs.writeFileSync(path.join(__dirname, "_site", "assets", "css", "enterprise", "main.css"), css);
+  });
+
   return {
     dir: {
       input: "src",
