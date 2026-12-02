@@ -1,6 +1,13 @@
 (function () {
   'use strict';
 
+  // Start-up reads of page geometry wait until the browser is idle (they forced a full layout
+  // before the first paint); scrolling and resizing still update as before.
+  function whenIdle(fn) {
+    if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: 1500 });
+    else window.setTimeout(fn, 200);
+  }
+
   var hdr = document.querySelector('[data-hdr]');
 
   // Header border once the page scrolls
@@ -271,7 +278,7 @@
     }, { passive: true });
     window.addEventListener('resize', update);
     items.forEach(function (el, k) { el.addEventListener('mouseenter', function () { setActive(k); }); });
-    update();
+    whenIdle(update);
   });
 
   // Hero video: muted loop that plays only while on screen, never for
@@ -414,7 +421,7 @@
     }, { passive: true });
     window.addEventListener('resize', update);
     items.forEach(function (el, k) { el.addEventListener('mouseenter', function () { setActive(k); }); });
-    update();
+    whenIdle(update);
   });
 
   // Services hub: "What are you securing?" keeps the matching services lit and steps the
@@ -495,7 +502,7 @@
       if (!pending) { pending = true; window.requestAnimationFrame(update); }
     }, { passive: true });
     window.addEventListener('resize', update);
-    update();
+    whenIdle(update);
   });
 
   // Engagement track (industry pages): the rail fills as the section is read and each
@@ -525,7 +532,7 @@
       if (!pending) { pending = true; window.requestAnimationFrame(update); }
     }, { passive: true });
     window.addEventListener('resize', update);
-    update();
+    whenIdle(update);
   });
 
   // Process rail: fill line + active step + counter
@@ -560,6 +567,6 @@
       }
     }, { passive: true });
     window.addEventListener('resize', update);
-    update();
+    whenIdle(update);
   }
 })();
