@@ -8,7 +8,7 @@
     if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 8);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  requestAnimationFrame(onScroll);   // read scrollY after the first frame, not during script start (it forced a full layout)
 
   // Mega panels: hover handled in CSS; click/keyboard toggles for touch and a11y
   var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-panel-trigger]'));

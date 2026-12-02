@@ -24,7 +24,16 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cg fill='none' stroke='%23000514'%3E%3Cpath stroke-opacity='.045' d='M64.5 0v256M128.5 0v256M192.5 0v256M0 64.5h256M0 128.5h256M0 192.5h256'/%3E%3Cpath stroke-opacity='.085' d='M.5 0v256M0 .5h256'/%3E%3Cpath stroke-opacity='.3' d='M.5 0v7M.5 249v7M0 .5h7M249 .5h7'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 256px 256px;
+  /* Drawn with gradients, not an SVG image: a decorative image this size was counted as the
+     page's largest contentful paint and arrived late on phones. Same grid: faint 64px lines,
+     a stronger line and small crosshair ticks every 256px. */
+  background:
+    linear-gradient(90deg, rgba(0, 5, 20, .3) 7px, transparent 7px, transparent 249px, rgba(0, 5, 20, .3) 249px) 50% 0 / 256px 1px repeat-x,
+    linear-gradient(180deg, rgba(0, 5, 20, .3) 7px, transparent 7px, transparent 249px, rgba(0, 5, 20, .3) 249px) calc(50% - 127.5px) 0 / 1px 256px repeat-y,
+    linear-gradient(90deg, rgba(0, 5, 20, .085) 1px, transparent 1px) 50% 0 / 256px 256px,
+    linear-gradient(180deg, rgba(0, 5, 20, .085) 1px, transparent 1px) 50% 0 / 256px 256px,
+    repeating-linear-gradient(90deg, rgba(0, 5, 20, .045) 0 1px, transparent 1px 64px) 50% 0 / 256px 256px,
+    repeating-linear-gradient(180deg, rgba(0, 5, 20, .045) 0 1px, transparent 1px 64px) 50% 0 / 256px 256px;
   -webkit-mask-image: radial-gradient(110% 75% at 50% 30%, #000 35%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
           mask-image: radial-gradient(110% 75% at 50% 30%, #000 35%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
 }
